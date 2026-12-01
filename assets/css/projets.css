@@ -76,7 +76,7 @@
 }
 
 /* Les titres restent sur une ligne : la police diminue si la colonne est trop étroite
-   (100cqi = largeur du sommaire, 48 px = barre + point + espaces, 7 ≈ longueur de « Drag Bordeaux » en em) */
+   (100cqi = largeur du sommaire, 48 px = barre + point + espaces, 7 em ≈ longueur du plus long titre, avec de la marge) */
 .sommaire__liste a {
   display: inline-flex;
   align-items: center;
@@ -196,7 +196,7 @@
 .projet__media--indygo { background: #152E55; }
 .projet__media--holoforge { background: #16120E; }
 .projet__media--dose { background: #FBEDB8; }
-.projet__media--drag { background: #381261; }
+.projet__media--qg { background: #ECE8F3; }
 
 /* Vidéo du projet : elle remplit le cadre et grossit légèrement au survol de la carte */
 .projet__media video {
