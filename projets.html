@@ -41,53 +41,70 @@
 </div>
 </section>
 
-<section class="conteneur projets" aria-label="Projets design">
-<div class="grille">
-
-<nav class="sommaire cache-mobile" aria-label="Sommaire des projets">
-<p class="surtitre">Projets design</p>
-<div class="sommaire__corps">
-<span class="sommaire__barre" aria-hidden="true"><span class="sommaire__progression"></span></span>
-<ol class="sommaire__liste">
-<li><a href="#p-indygo" aria-current="location"><span class="sommaire__point" aria-hidden="true"></span>Indygo</a></li>
-<li><a href="#p-holoforge"><span class="sommaire__point" aria-hidden="true"></span>Holoforge</a></li>
-<li><a href="#p-dose"><span class="sommaire__point" aria-hidden="true"></span>Dose ta dose</a></li>
-<li><a href="#p-qg"><span class="sommaire__point" aria-hidden="true"></span>Espace QG</a></li>
-</ol>
+<!-- Projets design : une ligne par projet, la liste remplit l'écran sur ordinateur.
+     Au survol d'une ligne, un cadre avec la vidéo du projet suit la souris (.apercu).
+     Sur petit écran, chaque projet montre sa vidéo en pleine largeur puis ses infos.
+     Un clic ouvre la fenêtre « En savoir plus » (les <dialog> sous la liste). Voir projets.js. -->
+<section class="conteneur liste" aria-label="Projets design">
+<div class="liste__entete" aria-hidden="true">
+<span>N°</span><span>Projet</span><span>Logiciels</span><span>Type</span><span>Description</span>
 </div>
-<a class="lnk sommaire__autres" href="#autres">Autres projets <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 2v10M3 8l4 4 4-4"></path></svg></a>
-</nav>
+<ol class="liste__lignes">
 
-<div class="projets__liste">
-
-<article id="p-indygo" class="projet" aria-labelledby="t-indygo">
-<figure class="projet__media projet__media--indygo">
-<video src="assets/videos/indygo.mp4" muted loop playsinline preload="metadata"></video>
-<button class="lecture" type="button" aria-label="Lire la vidéo">
-<svg class="lecture__pause" width="14" height="14" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><rect x="2.5" y="1.5" width="3" height="11" rx="1"></rect><rect x="8.5" y="1.5" width="3" height="11" rx="1"></rect></svg>
-<svg class="lecture__play" width="14" height="14" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><path d="M3.5 1.8v10.4l9-5.2z"></path></svg>
-</button>
-</figure>
-<div class="projet__infos">
-<div class="projet__titres">
-<p class="surtitre">Primal, Montpellier · 2026</p>
-<h2 id="t-indygo" class="projet__titre"><button class="projet__ouvrir" type="button" aria-haspopup="dialog" aria-controls="f-indygo">Indygo</button></h2>
-<p class="projet__type">Application mobile et plateforme web</p>
-</div>
-<div class="projet__description">
-<p class="projet__texte">Responsable design des applications web et mobile MyIndygo.</p>
-<div class="projet__bas">
-<div class="projet__logiciels">
-<p id="t-indygo-logiciels" class="projet__logiciels-titre">Logiciel&nbsp;:</p>
-<ul class="projet__outils" aria-labelledby="t-indygo-logiciels">
+<li class="ligne" data-projet="indygo" style="--i: 0; --fond: #152E55">
+<span class="ligne__numero" aria-hidden="true">01</span>
+<h2 class="ligne__nom"><button class="ligne__ouvrir" type="button" aria-haspopup="dialog" aria-controls="f-indygo">Indygo</button></h2>
+<ul class="ligne__logiciels" aria-label="Logiciels">
 <li><img src="assets/images/logos/figma.svg" width="15" height="22" alt="Figma"></li>
 </ul>
-</div>
-<span class="projet__indice" aria-hidden="true">En savoir plus <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M7 2.5v9M2.5 7h9"></path></svg></span>
-</div>
-<span class="btn btn--contour btn--petit projet__plus" aria-hidden="true">En savoir plus</span>
-</div>
-</div>
+<p class="ligne__type">Application mobile et plateforme web</p>
+<p class="ligne__description">Responsable design des applications web et mobile MyIndygo.</p>
+<svg class="ligne__fleche" width="32" height="32" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 14h18M15 6l8 8-8 8"></path></svg>
+<div class="ligne__video" aria-hidden="true"><video src="assets/videos/indygo.mp4" muted loop playsinline preload="metadata"></video></div>
+</li>
+
+<li class="ligne" data-projet="holoforge" style="--i: 1; --fond: #16120E">
+<span class="ligne__numero" aria-hidden="true">02</span>
+<h2 class="ligne__nom"><button class="ligne__ouvrir" type="button" aria-haspopup="dialog" aria-controls="f-holoforge">Holoforge</button></h2>
+<ul class="ligne__logiciels" aria-label="Logiciels">
+<li><img src="assets/images/logos/figma.svg" width="15" height="22" alt="Figma"></li>
+<li><img src="assets/images/logos/webflow.svg" width="22" height="14" alt="Webflow"></li>
+</ul>
+<p class="ligne__type">Site web, de Figma à Webflow</p>
+<p class="ligne__description">Refonte du site web d’Holoforge by Asobo Studio.</p>
+<svg class="ligne__fleche" width="32" height="32" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 14h18M15 6l8 8-8 8"></path></svg>
+<div class="ligne__video" aria-hidden="true"><video src="assets/videos/holoforge.mp4" muted loop playsinline preload="metadata"></video></div>
+</li>
+
+<li class="ligne" data-projet="dose" style="--i: 2; --fond: #FBEDB8">
+<span class="ligne__numero" aria-hidden="true">03</span>
+<h2 class="ligne__nom"><button class="ligne__ouvrir" type="button" aria-haspopup="dialog" aria-controls="f-dose">Dose ta dose</button></h2>
+<ul class="ligne__logiciels" aria-label="Logiciels">
+<li><img src="assets/images/logos/figma.svg" width="15" height="22" alt="Figma"></li>
+<li><img src="assets/images/logos/vscode.svg" width="22" height="22" alt="VS Code"></li>
+</ul>
+<p class="ligne__type">Site web</p>
+<p class="ligne__description">Notre but&nbsp;: sensibiliser les collégiens au sujet de l’alcoolisme.</p>
+<svg class="ligne__fleche" width="32" height="32" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 14h18M15 6l8 8-8 8"></path></svg>
+<div class="ligne__video" aria-hidden="true"><video src="assets/videos/dose-ta-dose.mp4" muted loop playsinline preload="metadata"></video></div>
+</li>
+
+<li class="ligne" data-projet="qg" style="--i: 3; --fond: #ECE8F3">
+<span class="ligne__numero" aria-hidden="true">04</span>
+<h2 class="ligne__nom"><button class="ligne__ouvrir" type="button" aria-haspopup="dialog" aria-controls="f-qg">Espace QG</button></h2>
+<ul class="ligne__logiciels" aria-label="Logiciels">
+<li><img src="assets/images/logos/figma.svg" width="15" height="22" alt="Figma"></li>
+<li><img src="assets/images/logos/wordpress.svg" width="22" height="22" alt="WordPress"></li>
+<li><img src="assets/images/logos/vscode.svg" width="22" height="22" alt="VS Code"></li>
+</ul>
+<p class="ligne__type">Site web, de Figma à WordPress</p>
+<p class="ligne__description">Refonte du site de l’Espace QG, bibliothèque associative queer et genres.</p>
+<svg class="ligne__fleche" width="32" height="32" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 14h18M15 6l8 8-8 8"></path></svg>
+<div class="ligne__video" aria-hidden="true"><video src="assets/videos/espace-qg.mp4" muted loop playsinline preload="metadata"></video></div>
+</li>
+
+</ol>
+
 <dialog id="f-indygo" class="fenetre" aria-labelledby="f-indygo-titre">
 <button class="fenetre__fermer" type="button" aria-label="Fermer"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20"></path></svg></button>
 <div class="fenetre__contenu">
@@ -130,37 +147,7 @@
 </div>
 </div>
 </dialog>
-</article>
 
-<article id="p-holoforge" class="projet" aria-labelledby="t-holoforge">
-<figure class="projet__media projet__media--holoforge">
-<video src="assets/videos/holoforge.mp4" muted loop playsinline preload="metadata"></video>
-<button class="lecture" type="button" aria-label="Lire la vidéo">
-<svg class="lecture__pause" width="14" height="14" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><rect x="2.5" y="1.5" width="3" height="11" rx="1"></rect><rect x="8.5" y="1.5" width="3" height="11" rx="1"></rect></svg>
-<svg class="lecture__play" width="14" height="14" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><path d="M3.5 1.8v10.4l9-5.2z"></path></svg>
-</button>
-</figure>
-<div class="projet__infos">
-<div class="projet__titres">
-<p class="surtitre">Asobo Studio, Bordeaux · 2025</p>
-<h2 id="t-holoforge" class="projet__titre"><button class="projet__ouvrir" type="button" aria-haspopup="dialog" aria-controls="f-holoforge">Site Holoforge</button></h2>
-<p class="projet__type">Site web, de Figma à Webflow</p>
-</div>
-<div class="projet__description">
-<p class="projet__texte">Refonte du site web d’Holoforge by Asobo Studio.</p>
-<div class="projet__bas">
-<div class="projet__logiciels">
-<p id="t-holoforge-logiciels" class="projet__logiciels-titre">Logiciels&nbsp;:</p>
-<ul class="projet__outils" aria-labelledby="t-holoforge-logiciels">
-<li><img src="assets/images/logos/figma.svg" width="15" height="22" alt="Figma"></li>
-<li><img src="assets/images/logos/webflow.svg" width="22" height="14" alt="Webflow"></li>
-</ul>
-</div>
-<span class="projet__indice" aria-hidden="true">En savoir plus <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M7 2.5v9M2.5 7h9"></path></svg></span>
-</div>
-<span class="btn btn--contour btn--petit projet__plus" aria-hidden="true">En savoir plus</span>
-</div>
-</div>
 <dialog id="f-holoforge" class="fenetre" aria-labelledby="f-holoforge-titre">
 <button class="fenetre__fermer" type="button" aria-label="Fermer"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20"></path></svg></button>
 <div class="fenetre__contenu">
@@ -201,37 +188,7 @@
 </div>
 </div>
 </dialog>
-</article>
 
-<article id="p-dose" class="projet" aria-labelledby="t-dose">
-<figure class="projet__media projet__media--dose">
-<video src="assets/videos/dose-ta-dose.mp4" muted loop playsinline preload="metadata"></video>
-<button class="lecture" type="button" aria-label="Lire la vidéo">
-<svg class="lecture__pause" width="14" height="14" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><rect x="2.5" y="1.5" width="3" height="11" rx="1"></rect><rect x="8.5" y="1.5" width="3" height="11" rx="1"></rect></svg>
-<svg class="lecture__play" width="14" height="14" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><path d="M3.5 1.8v10.4l9-5.2z"></path></svg>
-</button>
-</figure>
-<div class="projet__infos">
-<div class="projet__titres">
-<p class="surtitre">Projet MMI · 2023</p>
-<h2 id="t-dose" class="projet__titre"><button class="projet__ouvrir" type="button" aria-haspopup="dialog" aria-controls="f-dose">Dose ta dose</button></h2>
-<p class="projet__type">Site web</p>
-</div>
-<div class="projet__description">
-<p class="projet__texte">Notre but&nbsp;: sensibiliser les collégiens au sujet de l’alcoolisme.</p>
-<div class="projet__bas">
-<div class="projet__logiciels">
-<p id="t-dose-logiciels" class="projet__logiciels-titre">Logiciels&nbsp;:</p>
-<ul class="projet__outils" aria-labelledby="t-dose-logiciels">
-<li><img src="assets/images/logos/figma.svg" width="15" height="22" alt="Figma"></li>
-<li><img src="assets/images/logos/vscode.svg" width="22" height="22" alt="VS Code"></li>
-</ul>
-</div>
-<span class="projet__indice" aria-hidden="true">En savoir plus <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M7 2.5v9M2.5 7h9"></path></svg></span>
-</div>
-<span class="btn btn--contour btn--petit projet__plus" aria-hidden="true">En savoir plus</span>
-</div>
-</div>
 <dialog id="f-dose" class="fenetre" aria-labelledby="f-dose-titre">
 <button class="fenetre__fermer" type="button" aria-label="Fermer"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20"></path></svg></button>
 <div class="fenetre__contenu">
@@ -277,38 +234,7 @@
 </div>
 </div>
 </dialog>
-</article>
 
-<article id="p-qg" class="projet" aria-labelledby="t-qg">
-<figure class="projet__media projet__media--qg">
-<video src="assets/videos/espace-qg.mp4" muted loop playsinline preload="metadata"></video>
-<button class="lecture" type="button" aria-label="Lire la vidéo">
-<svg class="lecture__pause" width="14" height="14" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><rect x="2.5" y="1.5" width="3" height="11" rx="1"></rect><rect x="8.5" y="1.5" width="3" height="11" rx="1"></rect></svg>
-<svg class="lecture__play" width="14" height="14" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><path d="M3.5 1.8v10.4l9-5.2z"></path></svg>
-</button>
-</figure>
-<div class="projet__infos">
-<div class="projet__titres">
-<p class="surtitre">Projet MMI · 2025</p>
-<h2 id="t-qg" class="projet__titre"><button class="projet__ouvrir" type="button" aria-haspopup="dialog" aria-controls="f-qg">Espace QG</button></h2>
-<p class="projet__type">Site web, de Figma à WordPress</p>
-</div>
-<div class="projet__description">
-<p class="projet__texte">Refonte du site de l’Espace QG, bibliothèque associative queer et genres.</p>
-<div class="projet__bas">
-<div class="projet__logiciels">
-<p id="t-qg-logiciels" class="projet__logiciels-titre">Logiciels&nbsp;:</p>
-<ul class="projet__outils" aria-labelledby="t-qg-logiciels">
-<li><img src="assets/images/logos/figma.svg" width="15" height="22" alt="Figma"></li>
-<li><img src="assets/images/logos/wordpress.svg" width="22" height="22" alt="WordPress"></li>
-<li><img src="assets/images/logos/vscode.svg" width="22" height="22" alt="VS Code"></li>
-</ul>
-</div>
-<span class="projet__indice" aria-hidden="true">En savoir plus <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M7 2.5v9M2.5 7h9"></path></svg></span>
-</div>
-<span class="btn btn--contour btn--petit projet__plus" aria-hidden="true">En savoir plus</span>
-</div>
-</div>
 <dialog id="f-qg" class="fenetre" aria-labelledby="f-qg-titre">
 <button class="fenetre__fermer" type="button" aria-label="Fermer"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20"></path></svg></button>
 <div class="fenetre__contenu">
@@ -354,11 +280,14 @@
 </div>
 </div>
 </dialog>
-</article>
-
-</div>
-</div>
 </section>
+
+<div class="apercu" aria-hidden="true">
+<div class="apercu__video" data-projet="indygo" style="--fond: #152E55"><video src="assets/videos/indygo.mp4" muted loop playsinline preload="metadata"></video></div>
+<div class="apercu__video" data-projet="holoforge" style="--fond: #16120E"><video src="assets/videos/holoforge.mp4" muted loop playsinline preload="metadata"></video></div>
+<div class="apercu__video" data-projet="dose" style="--fond: #FBEDB8"><video src="assets/videos/dose-ta-dose.mp4" muted loop playsinline preload="metadata"></video></div>
+<div class="apercu__video" data-projet="qg" style="--fond: #ECE8F3"><video src="assets/videos/espace-qg.mp4" muted loop playsinline preload="metadata"></video></div>
+</div>
 
 <section id="autres" class="autres" aria-labelledby="autres-titre">
 <div class="conteneur">

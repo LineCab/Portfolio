@@ -1,138 +1,192 @@
 /* ==========================================================================
    Page Projets
-   - Le sommaire suit la lecture : le projet qui franchit le milieu de la
-     fenêtre devient actif et la barre verte montre la progression.
-   - Vidéos : si une balise <video> est ajoutée dans le cadre d'un projet,
-     la vidéo du projet en cours se lance (sans le son) et les autres se
-     mettent en pause. Le bouton rond permet de la lire ou de l'arrêter.
+   - Liste des projets : à l'arrivée, les lignes montent l'une après l'autre.
+   - Cadre vidéo (.apercu) : avec une souris, il s'ouvre quand on entre dans la
+     liste et suit le pointeur avec un léger retard, à sa droite (à sa gauche
+     près du bord). Il penche selon la vitesse horizontale, puis se redresse.
+     Chaque ligne survolée affiche la vidéo de son projet, qui repart du début.
+     Au clavier, le cadre se place à côté de la ligne qui a le focus.
+   - Petit écran : la vidéo est dans la ligne et joue quand elle est à l'écran.
+   - Mouvement réduit : pas d'inclinaison ni de retard, vidéos à l'arrêt.
    - Fenêtres « En savoir plus » : le bouton ouvre la fenêtre <dialog> qu'il
      désigne (aria-controls). Elle se ferme avec la croix, Échap ou un clic
      à l'extérieur.
    ========================================================================== */
 
+// ---------- Liste des projets ----------
+
 (function () {
-  const projets = Array.from(document.querySelectorAll('.projet'));
-  const liens = Array.from(document.querySelectorAll('.sommaire__liste a'));
-  const progression = document.querySelector('.sommaire__progression');
-  const videos = projets.map((projet) => projet.querySelector('.projet__media video'));
-  const boutons = projets.map((projet) => projet.querySelector('.lecture'));
-  const mouvementReduit = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const liste = document.querySelector('.liste');
+  const lignes = Array.from(document.querySelectorAll('.ligne'));
+  const apercu = document.querySelector('.apercu');
+  if (!liste || !lignes.length) return;
 
-  // Sur un écran très haut (plus de 2200 px), toute la page est visible :
-  // le sommaire ne suit plus la lecture et chaque vidéo visible joue.
-  const ecranTresHaut = () => (window.innerHeight || 900) >= 2200;
+  const mouvementReduit = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const avecSouris = window.matchMedia('(hover: hover) and (pointer: fine) and (min-width: 901px)');
+  const borner = (v, min, max) => Math.min(max, Math.max(min, v));
 
-  let actif = 0;
-  let actifPrecedent = null;
-  const partVisible = projets.map(() => 0); // part de chaque vidéo visible à l'écran (0 à 1)
-  const doitJouer = projets.map(() => false);
-  let choixManuel = []; // 'play' ou 'pause' quand la visiteuse a cliqué sur le bouton
+  // ---------- Arrivée des lignes ----------
 
-  // ---------- Vidéos ----------
+  if ('IntersectionObserver' in window && !mouvementReduit.matches) {
+    liste.classList.add('liste--anime');
+    const arrivee = new IntersectionObserver((entrees) => {
+      if (!entrees.some((entree) => entree.isIntersecting)) return;
+      liste.classList.add('est-entree');
+      arrivee.disconnect();
+    }, { rootMargin: '0px 0px -12% 0px' });
+    arrivee.observe(liste.querySelector('.liste__lignes'));
+  }
 
-  function synchroniserVideos() {
-    const suiviLecture = !ecranTresHaut();
-    if (suiviLecture && actif !== actifPrecedent) {
-      choixManuel = [];
-      actifPrecedent = actif;
+  // ---------- Cadre vidéo qui suit la souris ----------
+
+  if (apercu) {
+    const cadres = new Map(Array.from(apercu.querySelectorAll('.apercu__video')).map((cadre) => [cadre.dataset.projet, cadre]));
+    const zone = liste.querySelector('.liste__lignes');
+
+    let actif = null;          // projet affiché dans le cadre
+    let visible = false;
+    let boucle = null;
+    let dernierInstant = 0;
+    let dernierX = null;
+    const position = { x: 0, y: 0, r: 0 };
+    const cible = { x: 0, y: 0, r: 0 };
+
+    // Le cadre se place à droite du pointeur, centré sur lui en hauteur, sans sortir de
+    // l'écran. Près du bord droit, il passe à gauche du pointeur pour ne pas le cacher.
+    function viser(x, y) {
+      const largeur = apercu.offsetWidth;
+      const hauteur = apercu.offsetHeight;
+      const aDroite = x + 40 + largeur <= window.innerWidth - 24;
+      cible.x = aDroite ? x + 40 : Math.max(24, x - 40 - largeur);
+      cible.y = borner(y - hauteur / 2, 16, window.innerHeight - hauteur - 16);
+      if (dernierX !== null && !mouvementReduit.matches) cible.r = borner((x - dernierX) * 0.6, -10, 10);
+      dernierX = x;
     }
-    videos.forEach((video, i) => {
-      if (!video) return;
-      if (partVisible[i] < 0.1) choixManuel[i] = undefined;
-      const auto = !mouvementReduit && (suiviLecture ? i === actif && partVisible[i] >= 0.25 : partVisible[i] >= 0.5);
-      const jouer = choixManuel[i] === 'pause' ? false : (choixManuel[i] === 'play' ? true : auto);
-      if (jouer && video.paused) {
-        // Une vidéo relancée automatiquement repart du début
-        if (!doitJouer[i] && choixManuel[i] !== 'play') video.currentTime = 0;
-        video.play().catch(() => {});
-      } else if (!jouer && !video.paused) {
-        video.pause();
-      }
-      doitJouer[i] = jouer;
-    });
-  }
 
-  function afficherBouton(i, joue) {
-    const bouton = boutons[i];
-    if (!bouton) return;
-    bouton.classList.toggle('joue', joue);
-    bouton.setAttribute('aria-label', joue ? 'Mettre la vidéo en pause' : 'Lire la vidéo');
-  }
+    function sauter() {
+      position.x = cible.x;
+      position.y = cible.y;
+      position.r = 0;
+      cible.r = 0;
+      dessiner();
+    }
 
-  videos.forEach((video, i) => {
-    if (!video) return;
-    video.muted = true;
-    video.loop = true;
-    video.playsInline = true;
-    video.setAttribute('muted', '');
-    video.setAttribute('playsinline', '');
-    video.addEventListener('play', () => afficherBouton(i, true));
-    video.addEventListener('pause', () => afficherBouton(i, false));
-  });
+    function dessiner() {
+      apercu.style.transform = `translate3d(${position.x.toFixed(1)}px, ${position.y.toFixed(1)}px, 0) rotate(${position.r.toFixed(2)}deg)`;
+    }
 
-  boutons.forEach((bouton, i) => {
-    if (!bouton) return;
-    bouton.addEventListener('click', () => {
-      const video = videos[i];
-      if (!video) return;
-      if (!video.paused) {
-        choixManuel[i] = 'pause';
-        doitJouer[i] = false;
-        video.pause();
+    // Interpolation indépendante de la fréquence d'affichage
+    function animer(instant) {
+      const dt = dernierInstant ? Math.min(64, instant - dernierInstant) : 16.7;
+      dernierInstant = instant;
+      const suivi = mouvementReduit.matches ? 1 : 1 - Math.pow(1 - 0.13, dt / 16.7);
+      const bascule = 1 - Math.pow(1 - 0.09, dt / 16.7);
+      position.x += (cible.x - position.x) * suivi;
+      position.y += (cible.y - position.y) * suivi;
+      cible.r *= Math.pow(0.88, dt / 16.7); // l'inclinaison retombe quand la souris ralentit
+      position.r += (cible.r - position.r) * bascule;
+      dessiner();
+
+      const enMouvement = Math.abs(cible.x - position.x) > 0.3 || Math.abs(cible.y - position.y) > 0.3 || Math.abs(position.r) > 0.05;
+      if (visible || enMouvement) {
+        boucle = requestAnimationFrame(animer);
       } else {
-        choixManuel[i] = 'play';
-        doitJouer[i] = true;
-        video.play().catch(() => {});
+        boucle = null;
+        dernierInstant = 0;
       }
-    });
-  });
+    }
 
-  if ('IntersectionObserver' in window) {
-    const observateur = new IntersectionObserver((entrees) => {
-      entrees.forEach((entree) => {
-        const i = videos.indexOf(entree.target);
-        if (i >= 0) partVisible[i] = entree.isIntersecting ? entree.intersectionRatio : 0;
-      });
-      synchroniserVideos();
-    }, { threshold: [0, 0.1, 0.25, 0.5, 0.75, 1] });
-    videos.forEach((video) => { if (video) observateur.observe(video); });
-  } else {
-    partVisible.fill(1);
-  }
+    function lancerBoucle() {
+      if (!boucle) boucle = requestAnimationFrame(animer);
+    }
 
-  // ---------- Sommaire ----------
-
-  let image = null;
-
-  function mettreAJour() {
-    if (image) return;
-    image = requestAnimationFrame(() => {
-      image = null;
-      let nouvelActif = 0;
-      let avancement = 0;
-      if (!ecranTresHaut()) {
-        const ligne = window.innerHeight * 0.45;
-        projets.forEach((projet, i) => {
-          const r = projet.getBoundingClientRect();
-          if (r.top <= ligne) {
-            nouvelActif = i;
-            avancement = (i + Math.min(1, Math.max(0, (ligne - r.top) / Math.max(1, r.height)))) / projets.length;
+    function montrer(projet) {
+      if (projet !== actif) {
+        cadres.forEach((cadre, nom) => {
+          const oui = nom === projet;
+          const video = cadre.querySelector('video');
+          cadre.classList.toggle('est-active', oui);
+          if (oui) {
+            video.currentTime = 0;
+            if (!mouvementReduit.matches) video.play().catch(() => {});
+          } else {
+            // Pause une fois le fondu terminé
+            setTimeout(() => { if (!cadre.classList.contains('est-active')) video.pause(); }, 400);
           }
         });
+        actif = projet;
       }
-      actif = nouvelActif;
-      synchroniserVideos();
-      liens.forEach((lien, i) => {
-        if (i === actif) lien.setAttribute('aria-current', 'location');
-        else lien.removeAttribute('aria-current');
-      });
-      if (progression) progression.style.setProperty('--progression', (avancement * 100).toFixed(1) + '%');
+      if (!visible) {
+        visible = true;
+        apercu.classList.add('est-visible');
+      }
+      lancerBoucle();
+    }
+
+    function cacher() {
+      if (!visible) return;
+      visible = false;
+      dernierX = null;
+      apercu.classList.remove('est-visible');
+      const enCours = actif;
+      setTimeout(() => {
+        if (visible || actif !== enCours) return;
+        cadres.forEach((cadre) => cadre.querySelector('video').pause());
+      }, 500);
+    }
+
+    zone.addEventListener('pointermove', (evenement) => {
+      if (evenement.pointerType !== 'mouse' || !avecSouris.matches) return;
+      viser(evenement.clientX, evenement.clientY);
+      lancerBoucle();
     });
+
+    lignes.forEach((ligne) => {
+      ligne.addEventListener('pointerenter', (evenement) => {
+        if (evenement.pointerType !== 'mouse' || !avecSouris.matches) return;
+        viser(evenement.clientX, evenement.clientY);
+        if (!visible) sauter(); // à l'entrée, le cadre s'ouvre sous le pointeur au lieu de traverser l'écran
+        montrer(ligne.dataset.projet);
+      });
+
+      // Clavier : le cadre se pose à droite de la colonne description
+      const bouton = ligne.querySelector('.ligne__ouvrir');
+      bouton.addEventListener('focus', () => {
+        if (!avecSouris.matches || !bouton.matches(':focus-visible')) return;
+        const r = ligne.getBoundingClientRect();
+        dernierX = null;
+        viser(r.left + r.width * 0.58, r.top + r.height / 2);
+        if (!visible) sauter();
+        montrer(ligne.dataset.projet);
+      });
+      bouton.addEventListener('blur', cacher);
+      // La fenêtre s'ouvre par-dessus : on range le cadre
+      bouton.addEventListener('click', cacher);
+    });
+
+    zone.addEventListener('pointerleave', (evenement) => {
+      if (evenement.pointerType === 'mouse') cacher();
+    });
+
+    // En défilant à la molette, le pointeur ne bouge pas mais la ligne sous lui change :
+    // le navigateur envoie pointerenter, et le cadre se recale sur la nouvelle position.
+    window.addEventListener('scroll', () => { if (visible) lancerBoucle(); }, { passive: true });
   }
 
-  window.addEventListener('scroll', mettreAJour, { passive: true });
-  window.addEventListener('resize', mettreAJour);
-  mettreAJour();
+  // ---------- Petit écran : la vidéo de la ligne joue quand elle est à l'écran ----------
+
+  const videosLignes = lignes.map((ligne) => ligne.querySelector('.ligne__video video')).filter(Boolean);
+  if ('IntersectionObserver' in window && videosLignes.length) {
+    const lecture = new IntersectionObserver((entrees) => {
+      entrees.forEach((entree) => {
+        const video = entree.target;
+        const affichee = video.getClientRects().length > 0;
+        if (affichee && entree.intersectionRatio >= 0.6 && !mouvementReduit.matches) video.play().catch(() => {});
+        else video.pause();
+      });
+    }, { threshold: [0, 0.6, 1] });
+    videosLignes.forEach((video) => lecture.observe(video));
+  }
 })();
 
 // ---------- Fenêtres « En savoir plus » ----------

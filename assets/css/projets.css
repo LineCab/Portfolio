@@ -19,227 +19,387 @@
   flex: 0 1 585px;
 }
 
-/* ---------- Projets design : sommaire + liste ---------- */
+/* ---------- Projets design : une ligne par projet ----------
+   Numéro, nom, logiciels, type, description. Au survol, la ligne se remplit
+   depuis le bas et un cadre avec la vidéo du projet suit la souris (.apercu,
+   piloté par projets.js). Sur ordinateur, la liste remplit l'écran ; sur petit
+   écran, chaque ligne montre sa vidéo en pleine largeur, puis ses infos les
+   unes sous les autres. */
 
-.projets {
-  padding-bottom: clamp(96px, 9vw, 136px);
-}
-
-.grille {
-  display: grid;
-  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
-  gap: 48px 64px;
-  padding-top: clamp(32px, 3.5vw, 48px);
-  border-top: 1px solid var(--filet);
-}
-
-/* Sommaire collant : le projet en cours de lecture est mis en avant (voir projets.js) */
-.sommaire {
-  container-type: inline-size;
-  position: sticky;
-  top: calc(var(--hauteur-entete) + 24px);
-  align-self: start;
+/* Sur ordinateur, la liste occupe tout l'écran sous l'en-tête : arrivée dessus,
+   on ne voit ni l'introduction au-dessus ni les autres projets en dessous.
+   Les lignes se partagent la hauteur. */
+.liste {
+  --ease-sortie: cubic-bezier(0.16, 1, 0.3, 1);
   display: flex;
   flex-direction: column;
-  gap: 28px;
+  box-sizing: border-box;
+  height: calc(100vh - var(--hauteur-entete));
+  height: calc(100svh - var(--hauteur-entete));
+  min-height: 560px;
+  padding-top: clamp(12px, 3vh, 36px);
+  padding-bottom: clamp(16px, 4vh, 48px);
 }
 
-.sommaire__corps {
-  display: flex;
-  gap: 22px;
+/* ---------- Grille commune : en-tête et lignes ---------- */
+
+.liste__entete,
+.ligne {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1.7fr) 112px minmax(0, 0.8fr) minmax(0, 1.2fr) 32px;
+  column-gap: clamp(16px, 2vw, 32px);
+  align-items: center;
 }
 
-.sommaire__barre {
-  position: relative;
-  flex: 0 0 2px;
-  border-radius: 2px;
-  background: rgba(25, 22, 19, 0.14);
+.liste__entete {
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--encre);
+  color: var(--gris);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
 }
 
-.sommaire__progression {
-  position: absolute;
-  left: 0;
-  top: 0;
-  width: 100%;
-  height: var(--progression, 0%);
-  border-radius: 2px;
-  background: var(--accent);
-}
-
-.sommaire__liste {
+.liste__lignes {
+  flex: 1;
+  display: grid;
+  grid-auto-rows: minmax(0, 1fr);
   margin: 0;
   padding: 0;
   list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
 }
 
-/* Les titres restent sur une ligne : la police diminue si la colonne est trop étroite
-   (100cqi = largeur du sommaire, 48 px = barre + point + espaces, 7 em ≈ longueur du plus long titre, avec de la marge) */
-.sommaire__liste a {
-  display: inline-flex;
-  align-items: center;
-  gap: 14px;
-  min-height: 48px;
-  white-space: nowrap;
-  font-size: min(clamp(26px, 2.6vw, 38px), calc((100cqi - 48px) / 7));
-  font-weight: 700;
-  line-height: 1.1;
-  letter-spacing: -0.03em;
-  text-decoration: none;
-  color: #857D71;
-  transition: color .3s ease;
-}
+/* ---------- Ligne ---------- */
 
-.sommaire__liste a[aria-current="location"],
-.sommaire__liste a:hover {
-  color: var(--encre);
-}
-
-.sommaire__point {
-  flex: 0 0 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: var(--accent);
-  opacity: 0;
-}
-
-.sommaire__liste a[aria-current="location"] .sommaire__point {
-  opacity: 1;
-}
-
-.sommaire__autres {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  align-self: flex-start;
-  min-height: 44px;
-  font-size: 14px;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--gris);
-}
-
-.projets__liste {
-  display: flex;
-  flex-direction: column;
-  gap: clamp(96px, 9vw, 136px);
-}
-
-/* isolation : le fond ombré (::before, z-index -1) passe derrière le contenu de la carte
-   sans disparaître sous le fond de la page */
-.projet {
-  --debord: clamp(10px, 1.4vw, 18px);
+.ligne {
   position: relative;
   isolation: isolate;
-  scroll-margin-top: 40px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--filet);
+  transition: color 0.4s ease;
 }
 
-/* Au survol, la carte se soulève : une ombre douce apparaît tout autour */
-.projet::before {
+/* Fond sombre qui monte depuis le bas au survol. Il dépasse un peu de la
+   colonne pour laisser respirer le numéro et la flèche. */
+.ligne::before {
   content: '';
   position: absolute;
-  inset: calc(-1 * var(--debord));
+  inset: -1px calc(-1 * min(16px, var(--marge) / 2));
   z-index: -1;
-  border-radius: 14px;
-  background: var(--creme);
-  box-shadow: 0 18px 48px rgba(25, 22, 19, 0.12), 0 2px 8px rgba(25, 22, 19, 0.06);
-  opacity: 0;
-  transition: opacity .3s ease;
+  border-radius: 6px;
+  background: var(--encre);
+  transform: scaleY(0);
+  transform-origin: center bottom;
+  transition: transform 0.55s var(--ease-sortie);
 }
 
-.projet:hover::before {
-  opacity: 1;
+.ligne__numero {
+  font-size: 26px;
+  font-weight: 700;
+  font-stretch: 75%;
+  font-variant-numeric: tabular-nums;
+  transition: color 0.4s ease;
 }
 
-/* Toute la carte ouvre la fenêtre « En savoir plus » : le bouton du titre
-   s'étend sur la carte entière (vidéo, titre et texte) */
-.projet__ouvrir {
+.ligne__nom {
   margin: 0;
+  font-size: clamp(40px, 4.8vw, 84px);
+  font-weight: 800;
+  font-stretch: 68%;
+  line-height: 0.92;
+  letter-spacing: -0.005em;
+  text-transform: uppercase;
+}
+
+/* Le bouton couvre toute la ligne : un clic n'importe où ouvre la fenêtre */
+.ligne__ouvrir {
   padding: 0;
   border: 0;
   background: none;
+  color: inherit;
   font: inherit;
   letter-spacing: inherit;
-  color: inherit;
   text-align: left;
+  text-transform: inherit;
   cursor: pointer;
 }
 
-/* La zone cliquable couvre la carte et son ombre ; au clavier, un contour vert la signale */
-.projet__ouvrir::after {
+.ligne__ouvrir::after {
   content: '';
   position: absolute;
-  inset: calc(-1 * var(--debord));
+  inset: 0;
   z-index: 1;
-  border-radius: 14px;
 }
 
-.projet__ouvrir:focus-visible {
+.ligne__ouvrir:focus-visible {
   outline: none;
 }
 
-.projet__ouvrir:focus-visible::after {
+.ligne__ouvrir:focus-visible::after {
+  border-radius: 6px;
   outline: 2px solid var(--accent);
+  outline-offset: 4px;
 }
 
-.projet__media {
-  position: relative;
+.ligne__logiciels {
+  display: flex;
+  align-items: center;
+  gap: 10px;
   margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ligne__logiciels li {
+  display: flex;
+}
+
+.ligne__logiciels img {
+  display: block;
+  width: auto;
+  height: 26px;
+}
+
+.ligne__logiciels img[alt="Webflow"] {
+  height: 16px;
+}
+
+.ligne__type {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.ligne__description {
+  margin: 0;
+  color: var(--texte-doux);
+  font-size: 17px;
+  line-height: 1.45;
+  transition: color 0.4s ease;
+}
+
+.ligne__fleche {
+  justify-self: end;
+  transition: transform 0.5s var(--ease-sortie), color 0.4s ease;
+}
+
+/* Vidéo dans la ligne : seulement sur petit écran */
+.ligne__video {
+  display: none;
+}
+
+/* ---------- Survol (et focus au clavier) ---------- */
+
+@media (hover: hover) {
+  .ligne:hover {
+    color: var(--creme);
+  }
+
+  .ligne:hover::before {
+    transform: scaleY(1);
+  }
+
+  .ligne:hover .ligne__numero,
+  .ligne:hover .ligne__fleche {
+    color: var(--accent);
+  }
+
+  .ligne:hover .ligne__description {
+    color: rgba(242, 242, 244, 0.78);
+  }
+
+  .ligne:hover .ligne__fleche {
+    transform: rotate(-45deg);
+  }
+}
+
+.ligne:has(.ligne__ouvrir:focus-visible) {
+  color: var(--creme);
+}
+
+.ligne:has(.ligne__ouvrir:focus-visible)::before {
+  transform: scaleY(1);
+}
+
+.ligne:has(.ligne__ouvrir:focus-visible) .ligne__numero,
+.ligne:has(.ligne__ouvrir:focus-visible) .ligne__fleche {
+  color: var(--accent);
+}
+
+.ligne:has(.ligne__ouvrir:focus-visible) .ligne__description {
+  color: rgba(242, 242, 244, 0.78);
+}
+
+.ligne:has(.ligne__ouvrir:focus-visible) .ligne__fleche {
+  transform: rotate(-45deg);
+}
+
+/* ---------- Arrivée des lignes (ajoutée par le script) ---------- */
+
+.liste--anime .ligne {
+  opacity: 0;
+  transform: translateY(28px);
+}
+
+.liste--anime.est-entree .ligne {
+  opacity: 1;
+  transform: none;
+  transition: color 0.4s ease, opacity 0.9s var(--ease-sortie), transform 0.9s var(--ease-sortie);
+  transition-delay: 0s, calc(var(--i) * 70ms), calc(var(--i) * 70ms);
+}
+
+/* ---------- Cadre vidéo qui suit la souris ---------- */
+
+.apercu {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 40;
+  width: clamp(280px, 30vw, 480px);
   aspect-ratio: 16 / 9;
   overflow: hidden;
   border-radius: 6px;
+  pointer-events: none;
+  /* Replié en son centre ; il s'ouvre quand la souris entre dans la liste */
+  clip-path: inset(50% 50% 50% 50% round 6px);
+  transition: clip-path 0.5s cubic-bezier(0.7, 0, 0.3, 1);
+  will-change: transform, clip-path;
 }
 
-.projet__media--indygo { background: #152E55; }
-.projet__media--holoforge { background: #16120E; }
-.projet__media--dose { background: #FBEDB8; }
-.projet__media--qg { background: #ECE8F3; }
+.apercu.est-visible {
+  clip-path: inset(0 0 0 0 round 6px);
+  transition: clip-path 0.6s var(--ease-sortie, cubic-bezier(0.16, 1, 0.3, 1));
+}
 
-/* Vidéo du projet : elle remplit le cadre et grossit légèrement au survol de la carte */
-.projet__media video {
+.apercu__video {
   position: absolute;
   inset: 0;
+  background: var(--fond);
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.apercu__video.est-active {
+  opacity: 1;
+}
+
+/* La vidéo du projet survolé arrive en dézoomant */
+.apercu__video video {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform .6s ease;
+  transform: scale(1.2);
+  transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.projet:hover .projet__media video {
-  transform: scale(1.03);
+.apercu__video.est-active video {
+  transform: scale(1);
 }
 
-/* Bas de la description, calé en bas de la carte : logos des logiciels à gauche,
-   pastille « En savoir plus » à droite */
-.projet__bas {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  width: 100%;
-  margin-top: auto;
+/* Pas de cadre sans souris : au toucher, un appui ouvre directement la fenêtre */
+@media (hover: none), (pointer: coarse), (max-width: 900px) {
+  .apercu {
+    display: none;
+  }
 }
 
-/* « Logiciels : » suivi des logos, à gauche du bas de la carte */
-.projet__logiciels {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 10px 14px;
+/* ---------- Tablette et mobile : chaque projet prend de la place. La vidéo sur
+   toute la largeur, puis les infos les unes sous les autres. La liste ne tient
+   plus sur un écran : pas de hauteur imposée. ---------- */
+
+@media (max-width: 900px) {
+  .liste {
+    display: block;
+    height: auto;
+    min-height: 0;
+    padding-top: 0;
+    padding-bottom: clamp(64px, 12vw, 96px);
+  }
+
+  .liste__entete {
+    display: none;
+  }
+
+  .liste__lignes {
+    display: block;
+    border-top: 1px solid var(--encre);
+  }
+
+  .ligne {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 24px 0 32px;
+  }
+
+  .ligne__video {
+    display: block;
+    order: -1;
+    align-self: stretch;
+    position: relative;
+    aspect-ratio: 16 / 9;
+    margin-bottom: 10px;
+    overflow: hidden;
+    border-radius: 6px;
+    background: var(--fond);
+  }
+
+  .ligne__video video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .ligne__numero {
+    font-size: 18px;
+  }
+
+  .ligne__nom {
+    font-size: clamp(40px, 11vw, 64px);
+  }
+
+  .ligne__logiciels img {
+    height: 22px;
+  }
+
+  .ligne__logiciels img[alt="Webflow"] {
+    height: 14px;
+  }
+
+  .ligne__type {
+    font-size: 12px;
+  }
+
+  .ligne__description {
+    font-size: 16px;
+  }
+
+  .ligne__fleche {
+    display: none;
+  }
 }
 
-.projet__logiciels-titre {
-  margin: 0;
-  font-size: 15px;
-  font-weight: 600;
-  line-height: 1.4;
+@media (prefers-reduced-motion: reduce) {
+  .ligne,
+  .ligne::before,
+  .ligne__fleche,
+  .apercu,
+  .apercu.est-visible,
+  .apercu__video,
+  .apercu__video video {
+    transition: none;
+  }
 }
 
-/* Logiciels utilisés (carte et fenêtre) : un logo par tuile */
-.projet__outils,
+/* Logiciels utilisés dans la fenêtre : un logo par tuile */
 .fenetre__outils {
   display: flex;
   flex-wrap: wrap;
@@ -249,7 +409,6 @@
   list-style: none;
 }
 
-.projet__outils li,
 .fenetre__outils li {
   display: flex;
   align-items: center;
@@ -262,141 +421,8 @@
   background: #FFFFFF;
 }
 
-.projet__outils img,
 .fenetre__outils img {
   display: block;
-}
-
-/* Pastille « En savoir plus » : au survol, sur ordinateur seulement ;
-   en mobile, c'est le bouton sous les logos */
-.projet__indice {
-  margin-left: auto;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 44px;
-  padding: 0 18px;
-  border-radius: 999px;
-  box-sizing: border-box;
-  border: 1.5px solid var(--accent);
-  color: var(--accent);
-  font-size: 14px;
-  font-weight: 600;
-  opacity: 0;
-  transform: translateY(8px);
-  transition: opacity .25s ease, transform .25s ease;
-  pointer-events: none;
-}
-
-.projet:hover .projet__indice,
-.projet:has(.projet__ouvrir:focus-visible) .projet__indice {
-  opacity: 1;
-  transform: none;
-}
-
-/* Bouton « En savoir plus » sous le texte, en format mobile seulement. Toute la carte
-   restant cliquable, il est purement visuel (masqué aux lecteurs d'écran). */
-.projet__plus {
-  display: none;
-}
-
-/* En mobile, ni pastille ni ombre : le bouton suffit */
-@media (hover: none), (max-width: 760px) {
-  .projet__plus {
-    display: inline-flex;
-  }
-
-  .projet__indice,
-  .projet::before {
-    display: none;
-  }
-}
-
-/* Bouton lecture / pause de la vidéo, au-dessus de la zone cliquable de la carte */
-.lecture {
-  position: absolute;
-  z-index: 2;
-  right: 14px;
-  bottom: 14px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 44px;
-  height: 44px;
-  margin: 0;
-  padding: 0;
-  border: 0;
-  border-radius: 50%;
-  background: rgba(25, 22, 19, 0.55);
-  color: #FFFFFF;
-  cursor: pointer;
-  transition: background .2s ease;
-}
-
-.lecture:hover {
-  background: rgba(25, 22, 19, 0.82);
-}
-
-.lecture:focus-visible {
-  outline: 2px solid #FFFFFF;
-  outline-offset: 2px;
-}
-
-.lecture__pause,
-.lecture.joue .lecture__play {
-  display: none;
-}
-
-.lecture.joue .lecture__pause {
-  display: block;
-}
-
-/* stretch : la description prend toute la hauteur, sa pastille se cale en bas */
-.projet__infos {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: stretch;
-  gap: 20px 56px;
-  margin-top: 28px;
-}
-
-.projet__titres {
-  flex: 1 1 260px;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.projet__titre {
-  margin: 0;
-  font-size: clamp(32px, 3.4vw, 48px);
-  font-weight: 800;
-  line-height: 1;
-  letter-spacing: -0.04em;
-}
-
-.projet__type {
-  margin: 0;
-  font-size: 17px;
-  font-weight: 500;
-  line-height: 1.4;
-}
-
-.projet__description {
-  flex: 1.3 1 340px;
-  max-width: 520px;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 18px;
-}
-
-.projet__texte {
-  margin: 0;
-  font-size: 18px;
-  line-height: 1.55;
-  color: var(--texte-doux);
 }
 
 /* Lien souligné « Voir le projet », la flèche part en diagonale au survol */
@@ -728,8 +754,8 @@ html:has(.fenetre[open]) {
   padding: clamp(96px, 9vw, 136px) 0;
 }
 
-/* Les deux infographies, alignées à gauche sous le titre, sur la largeur de la
-   colonne des projets design (8 colonnes sur 12, comme .grille). Largeurs
+/* Les deux infographies, alignées à gauche sous le titre, sur 8 colonnes de
+   la grille de 12 (avec des gouttières de 64 px au total). Largeurs
    proportionnelles à leur format : elles ont la même hauteur. Elles partagent
    deux lignes de grille (images, puis textes), donc les titres commencent à la
    même hauteur. */
@@ -787,14 +813,6 @@ html:has(.fenetre[open]) {
 /* ---------- Responsive ---------- */
 
 @media (max-width: 900px) {
-  .grille {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .cache-mobile {
-    display: none;
-  }
-
   .autres__liste {
     width: auto;
   }
@@ -816,17 +834,9 @@ html:has(.fenetre[open]) {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .sommaire__liste a,
   .lien svg,
-  .fenetre__fermer,
-  .projet__media video,
-  .projet__indice,
-  .projet::before {
+  .fenetre__fermer {
     transition: none;
-  }
-
-  .projet:hover .projet__media video {
-    transform: none;
   }
 
   .fenetre[open],
