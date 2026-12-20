@@ -232,6 +232,16 @@ a {
   justify-self: end;
 }
 
+/* Bas du menu : sur grand écran, « Disponible » reste à droite de l'en-tête et le
+   bouton CV n'apparaît que dans le menu plein écran des petits écrans */
+.menu__bas {
+  display: contents;
+}
+
+.menu__cv {
+  display: none;
+}
+
 .logo {
   justify-self: start;
   display: inline-flex;
@@ -330,36 +340,105 @@ a {
     display: flex;
   }
 
-  /* Le menu devient un panneau qui se déplie sous l'en-tête */
+  /* Le logo et la croix restent au-dessus du menu ouvert */
+  .logo,
+  .burger {
+    position: relative;
+    z-index: 2;
+  }
+
+  /* Le menu couvre tout l'écran. À l'ouverture, il se déroule depuis le haut,
+     puis les liens montent l'un après l'autre et les boutons arrivent en bas. */
   .menu {
-    position: absolute;
-    top: 100%;
-    left: 0;
-    right: 0;
-    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    display: flex;
     flex-direction: column;
-    align-items: flex-start;
-    gap: 28px;
-    padding: 8px var(--marge) 36px;
+    justify-content: space-between;
+    gap: 40px;
+    box-sizing: border-box;
+    padding: calc(var(--hauteur-entete) + clamp(16px, 6vh, 56px)) var(--marge) calc(28px + env(safe-area-inset-bottom));
+    overflow-y: auto;
     background: var(--creme);
-    border-bottom: 1px solid var(--filet);
-    box-shadow: 0 24px 40px rgba(25, 22, 19, 0.08);
+    visibility: hidden;
+    clip-path: inset(0 0 100% 0);
+    transition: clip-path 0.45s cubic-bezier(0.7, 0, 0.3, 1) 0.1s, visibility 0s linear 0.55s;
   }
 
   .menu-ouvert .menu {
-    display: flex;
+    visibility: visible;
+    clip-path: inset(0 0 0 0);
+    transition: clip-path 0.65s cubic-bezier(0.16, 1, 0.3, 1), visibility 0s;
+  }
+
+  /* La page ne défile pas derrière le menu ouvert */
+  html:has(.menu-ouvert) {
+    overflow: hidden;
   }
 
   .nav-principale {
     flex-direction: column;
     align-items: flex-start;
-    font-size: 24px;
-    font-weight: 700;
-    letter-spacing: 0.02em;
+    gap: clamp(14px, 3vh, 28px);
+    font-size: clamp(40px, 11vw, 72px);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.035em;
   }
 
   .nav-principale a {
-    min-height: 52px;
+    min-height: 0;
+    padding: 4px 0;
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.2s ease, transform 0.2s ease;
+  }
+
+  .nav-principale a[aria-current="page"] {
+    text-decoration-thickness: 4px;
+    text-underline-offset: 8px;
+  }
+
+  .menu-ouvert .nav-principale a {
+    opacity: 1;
+    transform: none;
+    transition: opacity 0.5s ease 0.18s, transform 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.18s;
+  }
+
+  .menu-ouvert .nav-principale a:nth-child(2) {
+    transition-delay: 0.26s;
+  }
+
+  .menu-ouvert .nav-principale a:nth-child(3) {
+    transition-delay: 0.34s;
+  }
+
+  /* En bas : « Disponible » et le CV, sur toute la largeur */
+  .menu__bas {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 0.2s ease, transform 0.2s ease;
+  }
+
+  .menu-ouvert .menu__bas {
+    opacity: 1;
+    transform: none;
+    transition: opacity 0.5s ease 0.42s, transform 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.42s;
+  }
+
+  .menu__bas .btn {
+    justify-content: center;
+    min-height: 56px;
+    font-size: 16px;
+  }
+
+  .menu__cv {
+    display: inline-flex;
   }
 }
 
@@ -474,7 +553,13 @@ a {
 
   .btn,
   .fleche,
-  .burger__barre {
+  .burger__barre,
+  .menu,
+  .menu-ouvert .menu,
+  .nav-principale a,
+  .menu-ouvert .nav-principale a,
+  .menu__bas,
+  .menu-ouvert .menu__bas {
     transition: none;
   }
 }

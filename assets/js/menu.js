@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Menu burger (petits écrans) : ouvre et ferme le panneau de navigation.
+   Menu burger (petits écrans) : ouvre et ferme le menu plein écran (animé en CSS).
    Il se referme au clic sur un lien, en dehors du menu ou avec Échap.
    ========================================================================== */
 

@@ -193,9 +193,11 @@
   padding-bottom: clamp(80px, 8vw, 120px);
 }
 
-/* « Designer » + flèche sur la première ligne, « UI/UX » sur la seconde
-   (sur mobile, la flèche passe à côté de UI/UX : voir en bas du fichier) */
+/* « Designer » + flèche sur la première ligne, « UI/UX » sur la seconde.
+   Le titre est un conteneur (container query) : voir plus bas où va la flèche
+   quand elle ne tient pas à côté de « Designer ». */
 .hero .titre-page {
+  container: hero-titre / inline-size;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -206,11 +208,33 @@
   flex: none;
   width: 0.7em;
   height: 0.7em;
+  /* Marge de sécurité : la flèche peut mordre un peu sur la marge de la page
+     plutôt que de passer seule à la ligne (voir la règle @container plus bas) */
+  margin-right: -0.06em;
   color: var(--accent);
 }
 
 .hero__metier {
   flex-basis: 100%;
+}
+
+/* La flèche n'est jamais seule entre les deux mots : quand « Designer » + flèche
+   ne tiennent pas sur une ligne, elle passe après « UI/UX ». Il faut environ
+   5,95 em (5,13 em de « Designer », l'espace et 0,7 em de flèche) : sous 5,96 em
+   de large, la flèche descend. Au-dessus, elle tient toujours sur la première
+   ligne, ce qui évite qu'elle touche le texte qui remonte à côté du titre. */
+@container hero-titre (max-width: 5.96em) {
+  .hero__designer {
+    flex-basis: 100%;
+  }
+
+  .hero__metier {
+    flex-basis: auto;
+  }
+
+  .hero__fleche {
+    order: 1;
+  }
 }
 
 .hero__bas {
@@ -1068,19 +1092,6 @@
 }
 
 @media (max-width: 600px) {
-  /* La flèche passe à côté de « UI/UX » */
-  .hero__designer {
-    flex-basis: 100%;
-  }
-
-  .hero__metier {
-    flex-basis: auto;
-  }
-
-  .hero__fleche {
-    order: 1;
-  }
-
   .vitrine__etape h3 {
     font-size: 23px;
   }

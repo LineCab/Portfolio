@@ -20,7 +20,7 @@
 }
 
 /* ---------- Projets design : une ligne par projet ----------
-   Numéro, nom, logiciels, type, description. Au survol, la ligne se remplit
+   Numéro, nom (avec les logos des logiciels à sa droite), type, description. Au survol, la ligne se remplit
    depuis le bas et un cadre avec la vidéo du projet suit la souris (.apercu,
    piloté par projets.js). Sur ordinateur, la liste remplit l'écran ; sur petit
    écran, chaque ligne montre sa vidéo en pleine largeur, puis ses infos les
@@ -46,7 +46,7 @@
 .liste__entete,
 .ligne {
   display: grid;
-  grid-template-columns: 64px minmax(0, 1.7fr) 112px minmax(0, 0.8fr) minmax(0, 1.2fr) 32px;
+  grid-template-columns: 64px minmax(0, 1.9fr) minmax(0, 0.8fr) minmax(0, 1.2fr) 32px;
   column-gap: clamp(16px, 2vw, 32px);
   align-items: center;
 }
@@ -142,6 +142,15 @@
   outline-offset: 4px;
 }
 
+/* Titre du projet, avec les logos des logiciels juste à sa droite */
+.ligne__titre {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px clamp(14px, 1.4vw, 22px);
+  min-width: 0;
+}
+
 .ligne__logiciels {
   display: flex;
   align-items: center;
@@ -192,9 +201,11 @@
   display: none;
 }
 
-/* ---------- Survol (et focus au clavier) ---------- */
+/* ---------- Survol (et focus au clavier), sur ordinateur seulement ----------
+   En mise en page mobile, chaque projet est une carte avec sa vidéo : la ligne
+   ne se remplit pas (le focus au clavier garde son contour vert). */
 
-@media (hover: hover) {
+@media (hover: hover) and (min-width: 901px) {
   .ligne:hover {
     color: var(--creme);
   }
@@ -217,25 +228,27 @@
   }
 }
 
-.ligne:has(.ligne__ouvrir:focus-visible) {
-  color: var(--creme);
-}
+@media (min-width: 901px) {
+  .ligne:has(.ligne__ouvrir:focus-visible) {
+    color: var(--creme);
+  }
 
-.ligne:has(.ligne__ouvrir:focus-visible)::before {
-  transform: scaleY(1);
-}
+  .ligne:has(.ligne__ouvrir:focus-visible)::before {
+    transform: scaleY(1);
+  }
 
-.ligne:has(.ligne__ouvrir:focus-visible) .ligne__numero,
-.ligne:has(.ligne__ouvrir:focus-visible) .ligne__fleche {
-  color: var(--accent);
-}
+  .ligne:has(.ligne__ouvrir:focus-visible) .ligne__numero,
+  .ligne:has(.ligne__ouvrir:focus-visible) .ligne__fleche {
+    color: var(--accent);
+  }
 
-.ligne:has(.ligne__ouvrir:focus-visible) .ligne__description {
-  color: rgba(242, 242, 244, 0.78);
-}
+  .ligne:has(.ligne__ouvrir:focus-visible) .ligne__description {
+    color: rgba(242, 242, 244, 0.78);
+  }
 
-.ligne:has(.ligne__ouvrir:focus-visible) .ligne__fleche {
-  transform: rotate(-45deg);
+  .ligne:has(.ligne__ouvrir:focus-visible) .ligne__fleche {
+    transform: rotate(-45deg);
+  }
 }
 
 /* ---------- Arrivée des lignes (ajoutée par le script) ---------- */
@@ -309,7 +322,7 @@
 }
 
 /* ---------- Tablette et mobile : chaque projet prend de la place. La vidéo sur
-   toute la largeur, puis les infos les unes sous les autres. La liste ne tient
+   toute la largeur, puis les infos les unes sous les autres (sans le numéro). La liste ne tient
    plus sur un écran : pas de hauteur imposée. ---------- */
 
 @media (max-width: 900px) {
@@ -359,7 +372,7 @@
   }
 
   .ligne__numero {
-    font-size: 18px;
+    display: none;
   }
 
   .ligne__nom {
