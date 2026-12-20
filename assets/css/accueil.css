@@ -56,6 +56,15 @@
   white-space: nowrap;
 }
 
+/* Petit écran : le nom (environ 7,1 em de large) laisse la place, à sa droite,
+   au curseur et à son étiquette (environ 70 px), et l'ensemble reste centré */
+@media (max-width: 600px) {
+  .intro__nom {
+    font-size: min(10vw, calc((100vw - 2 * var(--marge) - 72px) / 7.2));
+    margin-right: 64px;
+  }
+}
+
 .intro__texte {
   display: block;
   animation: intro-texte var(--duree-intro) ease both;

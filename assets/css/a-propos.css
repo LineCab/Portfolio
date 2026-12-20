@@ -216,7 +216,7 @@
 /* ---------- Parcours ---------- */
 
 .parcours {
-  background: #ECE5D9;
+  background: #E6E6EA; /* gris neutre, un ton sous le fond de la page (--creme) */
   padding: clamp(88px, 9vw, 136px) 0;
 }
 
