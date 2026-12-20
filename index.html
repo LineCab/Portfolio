@@ -6,12 +6,26 @@
 <title>Accueil, Line Cabaret designer UI/UX</title>
 <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
+<script>/* Animation d’arrivée : une seule fois par visite */try{var d=document.documentElement;if(sessionStorage.getItem("intro-vue")){d.classList.add("sans-intro")}else{sessionStorage.setItem("intro-vue","1");d.classList.add("avec-intro")}}catch(e){}</script>
 <link rel="stylesheet" href="assets/css/global.css">
 <link rel="stylesheet" href="assets/css/accueil.css">
 <script src="assets/js/menu.js" defer></script>
 <script src="assets/js/accueil.js" defer></script>
 </head>
 <body>
+<!-- Animation d'arrivée (une fois par visite) : un curseur sélectionne le nom
+     comme dans Figma, puis le rideau se lève. Entièrement en CSS (accueil.css),
+     accueil.js la retire à la fin ou au premier clic. -->
+<div class="intro" aria-hidden="true">
+<p class="intro__nom">
+<span class="intro__texte">Line Cabaret</span>
+<span class="intro__selection">
+<span class="intro__poignees"></span>
+<span class="intro__taille">Designer UI/UX</span>
+<span class="intro__curseur"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M4.5 2.5v17.2l4.6-4.4 3 6.6 3.1-1.4-3-6.5h6.3Z" fill="#1FB61F" stroke="#FFFFFF" stroke-width="1.5" stroke-linejoin="round"></path></svg><span class="intro__etiquette">Line</span></span>
+</span>
+</p>
+</div>
 <div id="top" class="page">
 
 <header class="entete">
@@ -52,125 +66,272 @@
 </div>
 </section>
 
-<section id="projets" aria-labelledby="projet-titre">
+<section id="projets" class="projet-phare" aria-labelledby="projet-titre">
 <div class="conteneur">
 <div class="projet-phare__entete">
 <h2 id="projet-titre" class="titre-section">Mon dernier projet</h2>
 </div>
 </div>
 
-<!-- Projet MyIndygo raconté au défilement : la zone est haute de 5,5 écrans,
-     la scène reste collée en haut pendant que accueil.js anime son contenu. -->
-<div class="defilement">
-<div class="scene">
+<!-- Projet MyIndygo : sur ordinateur, le téléphone reste collé (.vitrine__scene) pendant que les
+     textes défilent. Sur petit écran, chaque étape a son propre téléphone à droite
+     du texte (.vitrine__visuel) et ses calques en dessous, sur toute la largeur.
+     Sous chaque texte, un panneau de calques comme dans Figma : survoler un
+     calque ou le téléphone encadre l'élément en bleu et déplie sa description.
+     Les zones (.zone) sont placées en % de l'écran de 393 × 852. Voir accueil.js. -->
+<div class="conteneur vitrine">
 
-<div class="halo" aria-hidden="true"></div>
-<div class="ombre-portee" aria-hidden="true"></div>
+<div class="vitrine__scene" aria-hidden="true">
+<div class="vitrine__halo"></div>
+<div class="vitrine__ombre"></div>
+<div class="telephones telephones--duo">
 
-<div class="ordinateur">
-<img class="ordinateur__clavier" src="assets/images/accueil/ordinateur-clavier.webp" alt="">
-<span class="ordinateur__dos" aria-hidden="true"></span>
-<div class="ordinateur__capot">
-<img src="assets/images/accueil/ordinateur-ecran.webp" alt="Tableau de bord de la plateforme professionnelle, affiché sur un ordinateur portable">
-<span class="ordinateur__ecran-eteint" aria-hidden="true"></span>
-</div>
-</div>
-
-<div class="telephone-scene" aria-hidden="true">
-<div class="telephone">
-<!-- Tranches empilées en 3D qui donnent l'épaisseur du téléphone -->
-<span class="telephone__tranche"></span>
-<span class="telephone__tranche"></span>
-<span class="telephone__tranche"></span>
-<span class="telephone__tranche"></span>
-<span class="telephone__tranche"></span>
-<span class="telephone__tranche"></span>
-<span class="telephone__tranche"></span>
-<span class="telephone__tranche"></span>
-<span class="telephone__tranche"></span>
-<span class="telephone__tranche"></span>
-<span class="telephone__tranche"></span>
-<span class="telephone__tranche"></span>
-<span class="telephone__tranche"></span>
-<span class="telephone__tranche"></span>
-<span class="telephone__tranche"></span>
-<span class="telephone__tranche"></span>
-<span class="telephone__tranche"></span>
-<span class="telephone__tranche"></span>
-<span class="telephone__tranche"></span>
-<span class="telephone__tranche"></span>
-
-<div class="telephone__dos">
-<span class="telephone__module">
-<span class="telephone__objectif telephone__objectif--1"></span>
-<span class="telephone__objectif telephone__objectif--2"></span>
-<span class="telephone__objectif telephone__objectif--3"></span>
-<span class="telephone__flash"></span>
-</span>
-</div>
-
+<!-- Téléphone de derrière : il apparaît au survol de la première étape (mode sombre), sans calques -->
+<div class="telephone telephone--arriere">
+<span class="telephone__tranche"></span><span class="telephone__tranche"></span><span class="telephone__tranche"></span><span class="telephone__tranche"></span><span class="telephone__tranche"></span>
+<span class="telephone__tranche"></span><span class="telephone__tranche"></span><span class="telephone__tranche"></span><span class="telephone__tranche"></span><span class="telephone__tranche"></span>
+<span class="telephone__tranche"></span><span class="telephone__tranche"></span><span class="telephone__tranche"></span><span class="telephone__tranche"></span><span class="telephone__tranche"></span>
+<span class="telephone__tranche"></span><span class="telephone__tranche"></span><span class="telephone__tranche"></span><span class="telephone__tranche"></span><span class="telephone__tranche"></span>
 <div class="telephone__face">
 <div class="telephone__ecran">
-<img class="telephone__capture" src="assets/images/accueil/myindygo-accueil.webp" alt="">
-<img class="telephone__capture" src="assets/images/accueil/myindygo-appareil.webp" alt="">
-<img class="telephone__capture" src="assets/images/accueil/myindygo-partage.webp" alt="">
+<div class="ecran est-visible">
+<img src="assets/images/accueil/myindygo-sombre.webp" width="390" height="852" alt="" loading="lazy" decoding="async">
+</div>
+<span class="telephone__ilot"></span>
 <span class="telephone__reflet"></span>
 </div>
 </div>
 </div>
+
+<div class="telephone telephone--avant">
+<span class="telephone__tranche"></span><span class="telephone__tranche"></span><span class="telephone__tranche"></span><span class="telephone__tranche"></span><span class="telephone__tranche"></span>
+<span class="telephone__tranche"></span><span class="telephone__tranche"></span><span class="telephone__tranche"></span><span class="telephone__tranche"></span><span class="telephone__tranche"></span>
+<span class="telephone__tranche"></span><span class="telephone__tranche"></span><span class="telephone__tranche"></span><span class="telephone__tranche"></span><span class="telephone__tranche"></span>
+<span class="telephone__tranche"></span><span class="telephone__tranche"></span><span class="telephone__tranche"></span><span class="telephone__tranche"></span><span class="telephone__tranche"></span>
+<div class="telephone__face">
+<div class="telephone__ecran">
+
+<div class="ecran ecran--accueil">
+<img src="assets/images/accueil/myindygo-clair.webp" width="390" height="852" alt="" loading="lazy" decoding="async">
 </div>
 
-<svg class="annotations cache-mobile" aria-hidden="true">
-<path class="annotation__trait" pathLength="1" fill="none" stroke-width="2" stroke-linecap="round"></path>
-<path class="annotation__trait" pathLength="1" fill="none" stroke-width="2" stroke-linecap="round"></path>
-<circle class="annotation__depart" r="3.5"></circle>
-<circle class="annotation__depart" r="3.5"></circle>
-<circle class="annotation__halo" r="12"></circle>
-<circle class="annotation__halo" r="12"></circle>
-<circle class="annotation__point" r="5.5" stroke="#FFFFFF" stroke-width="2.5"></circle>
-<circle class="annotation__point" r="5.5" stroke="#FFFFFF" stroke-width="2.5"></circle>
-</svg>
-<svg class="annotations cache-mobile" aria-hidden="true">
-<path class="annotation__trait" pathLength="1" fill="none" stroke-width="2" stroke-linecap="round"></path>
-<circle class="annotation__depart" r="3.5"></circle>
-<circle class="annotation__halo" r="12"></circle>
-<circle class="annotation__point" r="5.5" stroke="#FFFFFF" stroke-width="2.5"></circle>
-</svg>
+<div class="ecran ecran--equipement">
+<img src="assets/images/accueil/myindygo-equipement.webp" width="393" height="852" alt="" loading="lazy" decoding="async">
+<span class="zone" data-calque="fond" data-taille="393 × 852" style="--x: 0; --y: 0; --l: 100; --h: 100"></span>
+<span class="zone" data-calque="liste" data-taille="370 × 216" style="--x: 2.799; --y: 47.066; --l: 94.148; --h: 25.352"></span>
+</div>
 
-<div class="txt txt--gauche">
-<p class="surtitre">PRIMAL, MONTPELLIER · 2026</p>
-<h3>MyIndygo</h3>
+<!-- Scan du QR code : la caméra s'approche du code (scan-loin → scan-pres),
+     puis la pop-up monte. Le voile sombre, les équerres et le titre sont des
+     calques fixes posés par-dessus la photo. -->
+<div class="ecran ecran--scan">
+<img class="scan__loin" src="assets/images/accueil/scan-loin.webp" width="393" height="852" alt="" loading="lazy" decoding="async">
+<img class="scan__pres" src="assets/images/accueil/scan-pres.webp" width="786" height="1704" alt="" loading="lazy" decoding="async">
+<span class="scan__voile"></span>
+<svg class="scan__cadre" viewBox="0 0 393 852" preserveAspectRatio="none"><path d="M129.5 314H107a22 22 0 0 0-22 22v22.5M264.5 314H287a22 22 0 0 1 22 22v22.5M309 493.5V516a22 22 0 0 1-22 22h-22.5M129.5 538H107a22 22 0 0 1-22-22v-22.5"></path></svg>
+<img class="scan__interface" src="assets/images/accueil/scan-interface.webp" width="786" height="256" alt="" loading="lazy" decoding="async">
+<img class="scan__feuille" src="assets/images/accueil/scan-feuille.webp" width="389" height="264" alt="" loading="lazy" decoding="async">
+<span class="zone" data-calque="toolbar" data-taille="361 × 44" style="--x: 4.071; --y: 7.277; --l: 91.858; --h: 5.164"></span>
+<span class="zone zone--feuille" data-calque="feuille" data-taille="387 × 262" style="--x: 0.763; --y: 68.427; --l: 98.473; --h: 30.751"></span>
+</div>
+
+<span class="telephone__ilot"></span>
+<span class="telephone__reflet"></span>
+</div>
+<div class="telephone__reperes"><span class="selection"><span class="selection__poignees"></span><span class="selection__taille"></span></span></div>
+</div>
+</div>
+
+</div>
+</div>
+
+<div class="vitrine__textes">
+
+<article class="vitrine__etape" aria-labelledby="etape-1-titre">
+<div class="vitrine__haut">
+<div class="vitrine__texte">
+<p class="surtitre">Primal, Montpellier · 2026</p>
+<h3 id="etape-1-titre">MyIndygo</h3>
 <p class="corps">MyIndygo est une application pour les piscines connectées multimarques. Elle permet de suivre et paramétrer à distance vos équipements. Chlore, robot, pompe&nbsp;: tout est géré depuis votre téléphone.</p>
 <p class="corps">Sur ce projet, j’étais la responsable design de la marque. J’ai réalisé différentes maquettes pour l’application ainsi que pour la plateforme web.</p>
+<p class="visuellement-cache">Illustration&nbsp;: l’écran d’accueil de l’application, en mode clair et en mode sombre.</p>
+</div>
+<div class="vitrine__visuel" aria-hidden="true">
+<div class="vitrine__halo"></div>
+<div class="vitrine__ombre"></div>
+<div class="telephones telephones--duo">
+<div class="telephone telephone--arriere">
+<span class="telephone__tranche"></span><span class="telephone__tranche"></span><span class="telephone__tranche"></span><span class="telephone__tranche"></span><span class="telephone__tranche"></span>
+<span class="telephone__tranche"></span><span class="telephone__tranche"></span><span class="telephone__tranche"></span><span class="telephone__tranche"></span><span class="telephone__tranche"></span>
+<span class="telephone__tranche"></span><span class="telephone__tranche"></span><span class="telephone__tranche"></span><span class="telephone__tranche"></span><span class="telephone__tranche"></span>
+<span class="telephone__tranche"></span><span class="telephone__tranche"></span><span class="telephone__tranche"></span><span class="telephone__tranche"></span><span class="telephone__tranche"></span>
+<div class="telephone__face">
+<div class="telephone__ecran">
+<div class="ecran est-visible">
+<img src="assets/images/accueil/myindygo-sombre.webp" width="390" height="852" alt="" loading="lazy" decoding="async">
+</div>
+<span class="telephone__ilot"></span>
+<span class="telephone__reflet"></span>
+</div>
+</div>
 </div>
 
-<div class="txt txt--droite">
-<h3>Un design adapté à la technique</h3>
+<div class="telephone telephone--avant">
+<span class="telephone__tranche"></span><span class="telephone__tranche"></span><span class="telephone__tranche"></span><span class="telephone__tranche"></span><span class="telephone__tranche"></span>
+<span class="telephone__tranche"></span><span class="telephone__tranche"></span><span class="telephone__tranche"></span><span class="telephone__tranche"></span><span class="telephone__tranche"></span>
+<span class="telephone__tranche"></span><span class="telephone__tranche"></span><span class="telephone__tranche"></span><span class="telephone__tranche"></span><span class="telephone__tranche"></span>
+<span class="telephone__tranche"></span><span class="telephone__tranche"></span><span class="telephone__tranche"></span><span class="telephone__tranche"></span><span class="telephone__tranche"></span>
+<div class="telephone__face">
+<div class="telephone__ecran">
+<div class="ecran est-visible ecran--accueil">
+<img src="assets/images/accueil/myindygo-clair.webp" width="390" height="852" alt="" loading="lazy" decoding="async">
+</div>
+<span class="telephone__ilot"></span>
+<span class="telephone__reflet"></span>
+</div>
+<div class="telephone__reperes"><span class="selection"><span class="selection__poignees"></span><span class="selection__taille"></span></span></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</article>
+
+<article class="vitrine__etape" aria-labelledby="etape-2-titre">
+<div class="vitrine__haut">
+<div class="vitrine__texte">
+<h3 id="etape-2-titre">Un design adapté à la technique</h3>
 <p class="corps">MyIndygo est une application à la fois pour les professionnels et pour les particuliers, mais son utilisation reste technique. Je me devais de pouvoir retranscrire des actions complexes («&nbsp;programmation d’un équipement&nbsp;», «&nbsp;connecter un nouvel appareil&nbsp;») à travers un parcours utilisateur simple, clair et facile d’utilisation, tout en restant dans la cohérence graphique de la marque.</p>
+<p class="visuellement-cache">Illustration&nbsp;: la fiche technique d’un équipement, le régulateur de niveau d’eau Pool level.</p>
 </div>
-<p class="bulle cache-mobile" data-annotation="1">Les données techniques de l’appareil, présentées simplement.</p>
-<p class="bulle cache-mobile" data-annotation="1">Mise à jour et accès à distance en un seul geste.</p>
+<div class="vitrine__visuel" aria-hidden="true">
+<div class="vitrine__halo"></div>
+<div class="vitrine__ombre"></div>
+<div class="telephones">
+<div class="telephone telephone--avant">
+<span class="telephone__tranche"></span><span class="telephone__tranche"></span><span class="telephone__tranche"></span><span class="telephone__tranche"></span><span class="telephone__tranche"></span>
+<span class="telephone__tranche"></span><span class="telephone__tranche"></span><span class="telephone__tranche"></span><span class="telephone__tranche"></span><span class="telephone__tranche"></span>
+<span class="telephone__tranche"></span><span class="telephone__tranche"></span><span class="telephone__tranche"></span><span class="telephone__tranche"></span><span class="telephone__tranche"></span>
+<span class="telephone__tranche"></span><span class="telephone__tranche"></span><span class="telephone__tranche"></span><span class="telephone__tranche"></span><span class="telephone__tranche"></span>
+<div class="telephone__face">
+<div class="telephone__ecran">
+<div class="ecran est-visible ecran--equipement">
+<img src="assets/images/accueil/myindygo-equipement.webp" width="393" height="852" alt="" loading="lazy" decoding="async">
+<span class="zone" data-calque="fond" data-taille="393 × 852" style="--x: 0; --y: 0; --l: 100; --h: 100"></span>
+<span class="zone" data-calque="liste" data-taille="370 × 216" style="--x: 2.799; --y: 47.066; --l: 94.148; --h: 25.352"></span>
+</div>
+<span class="telephone__ilot"></span>
+<span class="telephone__reflet"></span>
+</div>
+<div class="telephone__reperes"><span class="selection"><span class="selection__poignees"></span><span class="selection__taille"></span></span></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="calques">
+<p class="calques__entete"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 4 4 4-4"></path></svg><span>Calques</span><span class="calques__cadre">Fiche équipement</span></p>
+<ul class="calques__liste">
+<li class="calque">
+<button class="calque__bouton" type="button" data-calque="fond" aria-expanded="false" aria-controls="calque-fond">
+<span class="calque__icone"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1.75" y="2.75" width="12.5" height="10.5" rx="2"></rect><circle cx="5.75" cy="6.25" r="1.25"></circle><path d="m2 12 4-3.5 2.75 2.25L11 9l3 2.75"></path></svg></span>
+<span class="calque__nom">background</span>
+<span class="calque__outils" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 8S3.9 3.5 8 3.5 14.5 8 14.5 8 12.1 12.5 8 12.5 1.5 8 1.5 8Z"></path><circle cx="8" cy="8" r="2"></circle></svg><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="7" width="9" height="7" rx="1.5"></rect><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"></path></svg></span>
+</button>
+<div class="calque__detail" id="calque-fond"><div><p>Des maquettes au plus proche de la réalité.</p></div></div>
+</li>
+<li class="calque">
+<button class="calque__bouton" type="button" data-calque="liste" aria-expanded="false" aria-controls="calque-liste">
+<span class="calque__icone"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><rect x="2" y="2" width="12" height="12" rx="2.5"></rect><path d="M5.5 6h5M5.5 10h5" stroke-width="1.8"></path></svg></span>
+<span class="calque__nom">List</span>
+<span class="calque__outils" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 8S3.9 3.5 8 3.5 14.5 8 14.5 8 12.1 12.5 8 12.5 1.5 8 1.5 8Z"></path><circle cx="8" cy="8" r="2"></circle></svg><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="7" width="9" height="7" rx="1.5"></rect><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"></path></svg></span>
+</button>
+<div class="calque__detail" id="calque-liste"><div><p>Données techniques accessibles facilement.</p></div></div>
+</li>
+</ul>
+</div>
+</article>
 
-<div class="txt txt--gauche">
-<h3>Adapter à iOS</h3>
+<article class="vitrine__etape" aria-labelledby="etape-3-titre">
+<div class="vitrine__haut">
+<div class="vitrine__texte">
+<h3 id="etape-3-titre">Adapter à iOS</h3>
 <p class="corps">Il était essentiel de reprendre les composants iOS pour faciliter le déploiement au développeur. J’ai donc adapté tout mon design en respectant les contraintes iOS (espacements, navigation, composants, etc.).</p>
+<p class="visuellement-cache">Illustration&nbsp;: le téléphone scanne un QR code, puis une fenêtre propose d’ajouter la piscine partagée.</p>
 </div>
-<p class="bulle cache-mobile" data-annotation="2">Utilisation des composants iOS&nbsp;: barre de navigation.</p>
+<div class="vitrine__visuel" aria-hidden="true">
+<div class="vitrine__halo"></div>
+<div class="vitrine__ombre"></div>
+<div class="telephones">
+<div class="telephone telephone--avant">
+<span class="telephone__tranche"></span><span class="telephone__tranche"></span><span class="telephone__tranche"></span><span class="telephone__tranche"></span><span class="telephone__tranche"></span>
+<span class="telephone__tranche"></span><span class="telephone__tranche"></span><span class="telephone__tranche"></span><span class="telephone__tranche"></span><span class="telephone__tranche"></span>
+<span class="telephone__tranche"></span><span class="telephone__tranche"></span><span class="telephone__tranche"></span><span class="telephone__tranche"></span><span class="telephone__tranche"></span>
+<span class="telephone__tranche"></span><span class="telephone__tranche"></span><span class="telephone__tranche"></span><span class="telephone__tranche"></span><span class="telephone__tranche"></span>
+<div class="telephone__face">
+<div class="telephone__ecran">
+<div class="ecran est-visible ecran--scan">
+<img class="scan__loin" src="assets/images/accueil/scan-loin.webp" width="393" height="852" alt="" loading="lazy" decoding="async">
+<img class="scan__pres" src="assets/images/accueil/scan-pres.webp" width="786" height="1704" alt="" loading="lazy" decoding="async">
+<span class="scan__voile"></span>
+<svg class="scan__cadre" viewBox="0 0 393 852" preserveAspectRatio="none"><path d="M129.5 314H107a22 22 0 0 0-22 22v22.5M264.5 314H287a22 22 0 0 1 22 22v22.5M309 493.5V516a22 22 0 0 1-22 22h-22.5M129.5 538H107a22 22 0 0 1-22-22v-22.5"></path></svg>
+<img class="scan__interface" src="assets/images/accueil/scan-interface.webp" width="786" height="256" alt="" loading="lazy" decoding="async">
+<img class="scan__feuille" src="assets/images/accueil/scan-feuille.webp" width="389" height="264" alt="" loading="lazy" decoding="async">
+<span class="zone" data-calque="toolbar" data-taille="361 × 44" style="--x: 4.071; --y: 7.277; --l: 91.858; --h: 5.164"></span>
+<span class="zone zone--feuille" data-calque="feuille" data-taille="387 × 262" style="--x: 0.763; --y: 68.427; --l: 98.473; --h: 30.751"></span>
+</div>
+<span class="telephone__ilot"></span>
+<span class="telephone__reflet"></span>
+</div>
+<div class="telephone__reperes"><span class="selection"><span class="selection__poignees"></span><span class="selection__taille"></span></span></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="calques">
+<p class="calques__entete"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 4 4 4-4"></path></svg><span>Calques</span><span class="calques__cadre">Scan QR code</span></p>
+<ul class="calques__liste">
+<li class="calque">
+<button class="calque__bouton" type="button" data-calque="toolbar" aria-expanded="false" aria-controls="calque-toolbar">
+<span class="calque__icone"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" aria-hidden="true"><path d="M8 1.6 10.1 3.7 8 5.8 5.9 3.7ZM12.3 5.9 14.4 8 12.3 10.1 10.2 8ZM8 10.2 10.1 12.3 8 14.4 5.9 12.3ZM3.7 5.9 5.8 8 3.7 10.1 1.6 8Z"></path></svg></span>
+<span class="calque__nom">ToolBar - Top - Iphone</span>
+<span class="calque__outils" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 8S3.9 3.5 8 3.5 14.5 8 14.5 8 12.1 12.5 8 12.5 1.5 8 1.5 8Z"></path><circle cx="8" cy="8" r="2"></circle></svg><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="7" width="9" height="7" rx="1.5"></rect><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"></path></svg></span>
+</button>
+<div class="calque__detail" id="calque-toolbar"><div><p>Adapté aux composants iOS.</p></div></div>
+</li>
+<li class="calque">
+<button class="calque__bouton" type="button" data-calque="feuille" aria-expanded="false" aria-controls="calque-feuille">
+<span class="calque__icone"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><rect x="2" y="2" width="12" height="12" rx="2.5"></rect><path d="M5.5 6h5M5.5 10h5" stroke-width="1.8"></path></svg></span>
+<span class="calque__nom">Sheet Inspector</span>
+<span class="calque__outils" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 8S3.9 3.5 8 3.5 14.5 8 14.5 8 12.1 12.5 8 12.5 1.5 8 1.5 8Z"></path><circle cx="8" cy="8" r="2"></circle></svg><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="7" width="9" height="7" rx="1.5"></rect><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"></path></svg></span>
+</button>
+<div class="calque__detail" id="calque-feuille"><div><p>Respect des règles d’accès aux données.</p></div></div>
+</li>
+</ul>
+</div>
+</article>
 
-<div class="txt txt--droite">
+</div>
+</div>
+
+<!-- Plateforme web : le téléphone est remonté avec son dernier texte, ce bloc
+     arrive ensuite. Le capot de l'ordinateur s'ouvre quand il entre à l'écran
+     (accueil.js) ; sans JavaScript, l'ordinateur s'affiche déjà ouvert. -->
+<div class="conteneur plateforme">
+<div class="plateforme__texte">
 <h3>Une plateforme professionnelle</h3>
 <p class="corps">J’ai également dû réaliser des maquettes pour la partie plateforme, orientée professionnels. Celle-ci permet à nos clients de consulter leurs appareils, leurs clients et l’état de leurs piscines. J’ai donc réalisé plusieurs tableaux de bord techniques regroupant tableaux, graphiques et carte interactive.</p>
 </div>
-
-<nav class="etapes" aria-label="Étapes du projet MyIndygo">
-<button class="etape" type="button" aria-current="step"><span class="etape__barre"><span class="etape__remplissage"></span></span><span class="etape__nom">MyIndygo</span></button>
-<button class="etape" type="button"><span class="etape__barre"><span class="etape__remplissage"></span></span><span class="etape__nom">Technique</span></button>
-<button class="etape" type="button"><span class="etape__barre"><span class="etape__remplissage"></span></span><span class="etape__nom">iOS</span></button>
-<button class="etape" type="button"><span class="etape__barre"><span class="etape__remplissage"></span></span><span class="etape__nom">Plateforme</span></button>
-</nav>
-
-<p class="indice cache-mobile">Faites défiler <svg width="12" height="12" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 2v10M3 8l4 4 4-4"></path></svg></p>
-
+<div class="plateforme__visuel">
+<div class="ordinateur">
+<img class="ordinateur__clavier" src="assets/images/accueil/ordinateur-clavier.webp" width="1742" height="1780" alt="" loading="lazy" decoding="async">
+<span class="ordinateur__dos" aria-hidden="true"></span>
+<div class="ordinateur__capot">
+<img src="assets/images/accueil/ordinateur-ecran.webp" width="1742" height="1780" alt="Tableau de bord de la plateforme professionnelle, affiché sur un ordinateur portable" loading="lazy" decoding="async">
+<span class="ordinateur__ecran-eteint" aria-hidden="true"></span>
+</div>
+</div>
 </div>
 </div>
 </section>

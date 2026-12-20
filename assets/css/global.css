@@ -38,7 +38,7 @@
 :root {
   --accent: #1FB61F;
   --encre: #191613;
-  --creme: #F3EEE5;
+  --creme: #F2F2F4;
   --texte-doux: #3A352F;
   --gris: #5F574D;
   --gris-clair: #A8A198;
@@ -177,7 +177,7 @@ a {
 }
 
 .btn--contour-clair {
-  border: 1.5px solid rgba(243, 238, 229, 0.5);
+  border: 1.5px solid rgba(242, 242, 244, 0.5);
   color: var(--creme);
 }
 
@@ -449,7 +449,7 @@ a {
   gap: 8px 24px;
   margin-top: clamp(56px, 6vw, 88px);
   padding: 8px 0;
-  border-top: 1px solid rgba(243, 238, 229, 0.18);
+  border-top: 1px solid rgba(242, 242, 244, 0.18);
   font-size: 13px;
   font-weight: 600;
   letter-spacing: 0.06em;
