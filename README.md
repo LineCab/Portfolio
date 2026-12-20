@@ -16,6 +16,7 @@ Portfolio de Line Cabaret, designer UI/UX. Site statique en HTML, CSS et JavaScr
     │   └── a-propos.css
     ├── js/
     │   ├── menu.js         Menu burger (petits écrans), sur les trois pages
+    │   ├── a-propos.js     Photos de la page À propos qui bougent avec la souris
     │   ├── accueil.js      Animation du projet MyIndygo au défilement
     │   └── projets.js      Liste des projets : cadre vidéo au survol, fenêtres « En savoir plus »
     ├── documents/          CV en PDF (boutons « Télécharger mon CV »)
